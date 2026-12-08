@@ -1,31 +1,37 @@
 # APIAcademia
 
-API REST para gerenciamento de alunos e planos de uma academia, desenvolvida como projeto de portfÛlio. A aplicaÁ„o cobre o ciclo completo de um backend moderno: autenticaÁ„o, validaÁ„o de entrada, tratamento de erros, acesso a dados com repository pattern, operaÁıes assÌncronas e deploy em produÁ„o.
+API REST para gerenciamento de alunos e planos de uma academia, desenvolvida como projeto de portf√≥lio. A aplica√ß√£o cobre o ciclo completo de um backend moderno: autentica√ß√£o, valida√ß√£o de entrada, tratamento de erros, acesso a dados com repository pattern, opera√ß√µes ass√≠ncronas e deploy em produ√ß√£o.
 
 ## Tecnologias
 
-- **C# / ASP.NET Core 8** ó framework principal
-- **Entity Framework Core 8** com **MySQL (Pomelo)** ó ORM e banco de dados
-- **JWT Bearer** ó autenticaÁ„o stateless
-- **FluentValidation** ó validaÁ„o declarativa de entrada
-- **Repository Pattern** ó separaÁ„o entre lÛgica de negÛcio e acesso a dados
-- **Async/Await** ó operaÁıes de banco completamente assÌncronas
-- **Middleware** customizado para tratamento centralizado de exceÁıes
-- **Action Filter** para logging de requisiÁıes
-- **PaginaÁ„o** com Skip/Take no EF Core
+- **C# / ASP.NET Core 8** - framework principal
+- **Entity Framework Core 8** com **MySQL (Pomelo)** - ORM e banco de dados
+- **JWT Bearer** - autentica√ß√£o stateless
+- **FluentValidation** - valida√ß√£o declarativa de entrada
+- **Repository Pattern** - separa√ß√£o entre l√≥gica de neg√≥cio e acesso a dados
+- **Async/Await** - opera√ß√µes de banco completamente ass√≠ncronas
+- **Middleware** customizado para tratamento centralizado de exce√ß√µes
+- **Action Filter** para logging de requisi√ß√µes
+- **Pagina√ß√£o** com Skip/Take no EF Core
 
-## API em ProduÁ„o
+## Testes
 
-**Base URL:** `https://apiacademia-production.up.railway.app`
+O projeto conta com testes unit√°rios no `AlunoService` utilizando **xUnit** e **Moq**.
+Os testes cobrem os principais cen√°rios de neg√≥cio: busca por ID (existente e inexistente),
+cria√ß√£o com verifica√ß√£o de chamadas ao repository, remo√ß√£o com e sem aluno encontrado,
+atualiza√ß√£o de status e listagem completa.
 
-> O serviÁo usa o plano gratuito do Railway. A primeira requisiÁ„o apÛs um perÌodode inatividade pode levar alguns segundos enquanto o servidor inicializa. As requisiÁıes seguintes respondem normalmente.
+Para rodar:
+\```bash
+dotnet test
+\```
 
 ## Endpoints
 
-| MÈtodo | Rota | DescriÁ„o | AutenticaÁ„o |
+| M√©todo | Rota | Descri√ß√£o | Autentica√ß√£o |
 |--------|------|-----------|:------------:|
-| POST | `/Auth/login` | Gera token JWT | N„o |
-| GET | `/health` | Status da API | N„o |
+| POST | `/Auth/login` | Gera token JWT | N√£o |
+| GET | `/health` | Status da API | N√£o |
 | GET | `/Alunos` | Lista todos os alunos | Sim |
 | GET | `/Alunos/{id}` | Busca aluno por ID | Sim |
 | GET | `/Alunos/primeiro` | Retorna o primeiro aluno | Sim |
@@ -43,9 +49,9 @@ API REST para gerenciamento de alunos e planos de uma academia, desenvolvida com
 
 ## Como testar
 
-Os endpoints protegidos exigem um token JWT no header `Authorization`. O fluxo È sempre o mesmo: fazer login para obter o token, depois us·-lo nas requisiÁıes seguintes.
+Os endpoints protegidos exigem um token JWT no header `Authorization`. O fluxo √© sempre o mesmo: fazer login para obter o token, depois us√°-lo nas requisi√ß√µes seguintes.
 
-### Passo 1 ó Obter o token
+### Passo 1 - Obter o token
 
 ```powershell
 # PowerShell
@@ -61,51 +67,51 @@ curl -X POST https://apiacademia-production.up.railway.app/Auth/login \
   -d '{"email":"admin@academia.com","senha":"senha123"}'
 ```
 
-### Passo 2 ó Usar o token nas requisiÁıes
+### Passo 2 - Usar o token nas requisi√ß√µes
 
 ```powershell
-# PowerShell ó listar alunos
+# PowerShell - listar alunos
 Invoke-WebRequest -Uri "https://apiacademia-production.up.railway.app/Alunos" -Headers @{ Authorization = "Bearer $token" } -UseBasicParsing
 
-# PowerShell ó buscar aluno por ID
+# PowerShell - buscar aluno por ID
 Invoke-WebRequest -Uri "https://apiacademia-production.up.railway.app/Alunos/1" -Headers @{ Authorization = "Bearer $token" } -UseBasicParsing
 
-# PowerShell ó listar com paginaÁ„o
+# PowerShell - listar com pagina√ß√£o
 Invoke-WebRequest -Uri "https://apiacademia-production.up.railway.app/Alunos/paginado?pagina=1&itensPorPagina=3" -Headers @{ Authorization = "Bearer $token" } -UseBasicParsing
 
-# PowerShell ó filtrar alunos ativos do plano 1
+# PowerShell - filtrar alunos ativos do plano 1
 Invoke-WebRequest -Uri "https://apiacademia-production.up.railway.app/Alunos/filtrar?ativo=true&planoId=1" -Headers @{ Authorization = "Bearer $token" } -UseBasicParsing
 
-# PowerShell ó atualizar status de um aluno (PATCH)
+# PowerShell - atualizar status de um aluno (PATCH)
 Invoke-WebRequest -Uri "https://apiacademia-production.up.railway.app/Alunos/1/status" -Method PATCH -ContentType "application/json" -Body "false" -Headers @{ Authorization = "Bearer $token" } -UseBasicParsing
 ```
 
 ```bash
-# curl ó listar alunos
+# curl - listar alunos
 curl https://apiacademia-production.up.railway.app/Alunos \
   -H "Authorization: Bearer SEU_TOKEN_AQUI"
 
-# curl ó buscar aluno por ID
+# curl - buscar aluno por ID
 curl https://apiacademia-production.up.railway.app/Alunos/1 \
   -H "Authorization: Bearer SEU_TOKEN_AQUI"
 ```
 
-### Exemplo de resposta ó GET /Alunos/1
+### Exemplo de resposta - GET /Alunos/1
 
 ```json
 {
   "alunoId": 1,
-  "nome": "JosÈ da Silva",
+  "nome": "Jos√© da Silva",
   "email": "josedasilva@email.com",
   "imagemURL": "josedasilva.jpg",
   "ativo": true,
   "dataNascimento": "1975-08-22T00:00:00",
   "planoId": 1,
-  "planoNome": "Sa˙de"
+  "planoNome": "Sa√∫de"
 }
 ```
 
-### Exemplo de resposta ó GET /Alunos/paginado
+### Exemplo de resposta - GET /Alunos/paginado
 
 ```json
 {
@@ -119,16 +125,16 @@ curl https://apiacademia-production.up.railway.app/Alunos/1 \
 
 ## Como rodar localmente
 
-**PrÈ-requisitos:** .NET 8 SDK e MySQL instalado localmente.
+**Pr√©-requisitos:** .NET 8 SDK e MySQL instalado localmente.
 
-**1.** Clone o repositÛrio:
+**1.** Clone o repositÔøΩrio:
 
 ```bash
 git clone https://github.com/seu-usuario/APIAcademia.git
 cd APIAcademia
 ```
 
-**2.** Crie o arquivo `APIAcademia/appsettings.Development.json` com suas configuraÁıes locais (este arquivo n„o È commitado):
+**2.** Crie o arquivo `APIAcademia/appsettings.Development.json` com suas configura√ß√µes locais (este arquivo n√£o √© commitado):
 
 ```json
 {
@@ -152,8 +158,8 @@ dotnet ef database update
 dotnet run
 ```
 
-O Swagger estar· disponÌvel em `https://localhost:7284/swagger`.
+O Swagger estar√° dispon√≠vel em `https://localhost:7284/swagger`.
 
 ---
 
-> Desenvolvido por **Guilherme** ó estudante de An·lise e Desenvolvimento de Sistemas no IFSP, em busca de est·gio ou vaga j˙nior em desenvolvimento back-end.
+> Desenvolvido por **Guilherme** - estudante de An√°lise e Desenvolvimento de Sistemas no IFSP, em busca de est√°gio ou vaga j√∫nior em desenvolvimento back-end.
