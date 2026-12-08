@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="APIAcademia.Tests/APIAcademia.Tests.csproj" />
+  <Project Path="APIAcademia/APIAcademia.csproj" />
+</Solution>
